@@ -1,5 +1,6 @@
 """Generate the GitHub Pages entry point from trusted local portfolio data."""
 import json
+from hashlib import sha256
 from pathlib import Path
 from html import escape
 from urllib.parse import quote
@@ -114,5 +115,9 @@ html = f"""<!doctype html>
 for f in [pdf,'assets/share.jpg','assets/ganesh.webp','assets/mark.svg','style.css','script.js','cursor/cursor.js',*[p['image'] for p in data['projects']]]:
     if not (root/f).is_file():
         raise FileNotFoundError(f)
+# Refresh cached resources whenever their contents change.
+for asset in ('style.css', 'script.js', 'cursor/cursor.js'):
+    version = sha256((root / asset).read_bytes()).hexdigest()[:12]
+    html = html.replace(f'"{asset}"', f'"{asset}?v={version}"')
 (root/'index.html').write_text(html,encoding='utf-8')
 (root/'sitemap.xml').write_text(f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{url}</loc></url></urlset>')
