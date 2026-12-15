@@ -1,0 +1,59 @@
+{
+  "name": "Sunnam Venkata Satya Ganesh",
+  "email": "sunnamvsganesh@gmail.com",
+  "whatsapp": "919642269249",
+  "url": "https://gani077.github.io/My_Portfolio/",
+  "resume": "assets/Sunnam_Ganesh_SDE_Resume.pdf",
+  "social": {
+    "GitHub": "https://github.com/Gani077",
+    "LinkedIn": "https://www.linkedin.com/in/svsganesh/",
+    "LeetCode": "https://leetcode.com/24A35A4429",
+    "HackerRank": "https://www.hackerrank.com/profile/24A35A4429",
+    "CodeChef": "https://www.codechef.com/users/svsganesh_29",
+    "Codeforces": "https://codeforces.com/profile/svsganesh077",
+    "Instagram": "https://www.instagram.com/svs_g_765"
+  },
+  "projects": [
+    {
+      "title": "SmartBank",
+      "repo": "SmartBank",
+      "demo": "https://smartbank-gve7.onrender.com/",
+      "image": "assets/1.webp",
+      "alt": "SmartBank banking simulation sign-in page",
+      "summary": "A banking simulator with customer and admin dashboards. I used database locks and unique request keys to keep balances consistent when transfers overlap or get retried.",
+      "stack": ["Java", "Spring Boot", "React", "PostgreSQL"]
+    },
+    {
+      "title": "AI Farming Assistant",
+      "repo": "AI-Farming-Assistant",
+      "demo": "https://ai-farming-assistant-ard2.onrender.com/",
+      "image": "assets/2.webp",
+      "alt": "Farm planning homepage with rice terraces and seasonal tools",
+      "summary": "Farmers can check local weather and crop risks before planting. I connected those recommendations to a workspace for tracking tasks, expenses, inventory and marketplace orders.",
+      "stack": ["Python", "Flask", "SQLite", "JavaScript"]
+    },
+    {
+      "title": "AI Resume Analyzer",
+      "repo": "AI-Resume-Analyzer",
+      "demo": "https://ai-resume-analyzer-jfrn.onrender.com/",
+      "image": "assets/3.webp",
+      "alt": "AI Resume Analyzer landing page with an example match report",
+      "summary": "A résumé checker that compares a candidate’s experience with a job posting. A local NLP pipeline identifies matching skills, flags gaps and explains how each section affects the score.",
+      "stack": ["Python", "Flask", "NLP", "TF-IDF"]
+    }
+  ],
+  "skills": {
+    "Languages": "Java · Python · SQL · JavaScript · TypeScript",
+    "Web development": "React · HTML · CSS · Flask · Spring Boot · REST APIs",
+    "Data & storage": "MySQL · PostgreSQL · SQLite · JDBC · Spring Data JPA",
+    "Authentication": "Spring Security · JWT · BCrypt · Role-based access",
+    "Data science": "Pandas · NumPy · scikit-learn · NLP",
+    "Testing & delivery": "JUnit · Postman · Git · GitHub Actions · Docker · Maven"
+  },
+  "timeline": [
+    ["2024 – 2027", "B.Tech in Computer Science & Engineering", "Pragati Engineering College · Data Science · Expected 2027"],
+    ["Oct 2023 – Mar 2024", "Python Full Stack Developer Intern", "Anurag IT Solutions · Built responsive web modules, integrated database queries and debugged application features."],
+    ["2021 – 2024", "Diploma in Computer Science & Engineering", "GIET Polytechnic College · Rajahmundry"]
+  ],
+  "certificates": ["Microsoft Fabric Data Engineer Associate · DP-700", "Microsoft Fabric Analytics Engineer Associate · DP-600", "Microsoft SQL AI Developer Associate · DP-800", "Google Cloud Data Analytics Certificate"]
+}

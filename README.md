@@ -1,64 +1,27 @@
-# My Portfolio
+# Ganesh’s software engineering portfolio
 
-This is my personal portfolio website designed to showcase my skills, projects, and achievements in a professional and visually appealing manner.
+[GitHub Pages](https://gani077.github.io/My_Portfolio/) · [Repository](https://github.com/Gani077/My_Portfolio)
 
-## 🚀 Features
-- **Fully Responsive Design:** Adapts seamlessly to desktops, tablets, and mobile devices.
-- **Smooth Animations & Transitions:** Enhances the browsing experience with engaging effects.
-- **Projects Showcase:** Displays my best work with live links, descriptions, and images.
-- **Contact Form Integration:** Submissions are stored in Google Sheets using Google Apps Script.
-- **Optimized Performance & SEO-friendly Structure:** Ensures fast loading times and better search engine ranking.
-- **Modular Code Structure:** Organized files for easy navigation and maintenance.
+The redesign leads with backend and full-stack projects. It replaces the old Google Drive link, duplicated icon libraries and Google Sheets form with a local PDF, inline icons and direct contact links.
 
-## 🛠️ Technologies Used
-- **Frontend:** HTML, CSS, JavaScript for the core structure, styling, and interactivity.
-- **Backend:** Google Apps Script (for handling form submissions and data storage).
-- **Database:** Google Sheets (to store and manage contact form entries).
+## Run and maintain
 
-## 📂 Project Structure
-```
-My_Portfolio/
-│-- index.html        # Main HTML file containing the homepage structure
-│-- style.css         # Stylesheet to design and format the website
-│-- script.js         # JavaScript file for handling user interactions
-│
-├── imgs/             # Contains images, icons, and other media files
-│   ├── /             # Stores all images such as profile and project images, website icons and logos
-│
-├── cursor/           # Individual sections of the website
-│   ├── cursor.css    # Contains the css file of cursor
-│   ├── cursor.js     # Javascript file for cursor
-├── README.md         # Documentation for the portfolio
-```
+The committed index.html runs directly. For local development use Python 3.9+ from this folder. No package installation is required.
 
-## 📌 Getting Started
-1. Clone this repository:
-   ```sh
-   git clone https://github.com/Gani077/My_Portfolio.git
-   ```
-2. Navigate to the project folder:
-   ```sh
-   cd My_Portfolio
-   ```
-3. Open `index.html` in a browser to preview the website.
-4. Modify the `contact.js` file with your own Google Apps Script URL to enable the contact form functionality.
+    python build.py
+    python -m http.server 8000 --bind 127.0.0.1
 
-## 📬 Setting Up Contact Form with Google Sheets
-1. Open [Google Apps Script](https://script.google.com/).
-2. Create a new project and paste the script for handling form data.
-3. Deploy it as a **Web App** and set access to "Anyone".
-4. Copy the deployment URL and replace it in `contact.js`.
-5. Test the form submission and verify if the data is stored correctly in Google Sheets.
+Open http://127.0.0.1:8000/ and refresh after each change. On Windows, substitute py for python if needed. The production build is python build.py and writes index.html and sitemap.xml at the repository root. It validates required files. There is no dist directory or framework router.
 
-## 🌍 Live Demo
-Check out the live version here:
-[Portfolio Live Link](https://gani077.github.io/My_Portfolio/)
+- Edit content.json for projects, skills, education, certifications and contacts. Use repository names relative to the GitHub profile, absolute HTTPS demo links and local WebP paths. Project screenshots are approximately 1100 × 770. Use digits only including country code for WhatsApp.
+- Edit build.py for page structure, text, inline icons and metadata. Generated index.html is overwritten. Use trusted text only. Keep assets/share.jpg current when changing the headline.
+- Replace assets/Sunnam_Ganesh_SDE_Resume.pdf with the public PDF or update resume in content.json. The original PDF includes phone, location and email. Review privacy before publishing any replacement.
+- assets/ contains the original portrait optimized for the web, screenshots of the three Render homepages, social image, favicon, PDF and local DM Sans fonts under OFL.txt.
+- style.css controls theme variables, responsive grids, transitions and reduced motion. script.js covers navigation, theme persistence, preview dialog and copying the address. cursor/cursor.js follows the pointer with a dot and a 30px ring. Increase the 52 ms time constant for a slower trail. The loop stops when settled. Touch and reduced motion keep native behavior.
+- Rebuild, refresh, test links and check both themes before committing. All public assets are relative to the project root. GitHub Pages controls domain-level robots.txt.
 
-## 📜 License
-This project is open-source and available under the **MIT License**.
+## Contact and deployment
 
-## 📧 Contact
-For any inquiries, feel free to reach out via the contact form on the website or email me directly.
+The original Google Apps Script endpoint in build.py receives NAME, EMAIL and MESSAGE. The form checks for a JSON result of success before clearing the fields. Keep the linked sheet private. The WhatsApp option opens a draft instead and requires the visitor to send it.
 
-==============================================================================================================================================================================
-
+Replace assets/ganesh.webp to update the portrait. Update the social preview separately. After running python build.py, commit the generated files and changes to a feature branch. Review and merge into main, then check the Pages workflow and verify the published URL.

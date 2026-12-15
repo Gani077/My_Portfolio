@@ -1,159 +1,155 @@
-/*===== MENU SHOW =====*/ 
-const showMenu = (toggleId, navId) =>{
-    const toggle = document.getElementById(toggleId),
-    nav = document.getElementById(navId)
-  
-    if(toggle && nav){
-        toggle.addEventListener('click', ()=>{
-            nav.classList.toggle('show')
-        })
-    }
-  }
-  showMenu('nav-toggle','nav-menu')
-  
-  /*==================== REMOVE MENU MOBILE ====================*/
-  const navLink = document.querySelectorAll('.nav__link')
-  
-  function linkAction(){
-    const navMenu = document.getElementById('nav-menu')
-    // When we click on each nav__link, we remove the show-menu class
-    navMenu.classList.remove('show')
-  }
-  navLink.forEach(n => n.addEventListener('click', linkAction))
-  
-  /*==================== SCROLL SECTIONS ACTIVE LINK ====================*/
-  const sections = document.querySelectorAll('section[id]')
-  
-  const scrollActive = () =>{
-    const scrollDown = window.scrollY
-  
-  sections.forEach(current =>{
-        const sectionHeight = current.offsetHeight,
-              sectionTop = current.offsetTop - 58,
-              sectionId = current.getAttribute('id'),
-              sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
-        
-        if(scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight){
-            sectionsClass.classList.add('active-link')
-        }else{
-            sectionsClass.classList.remove('active-link')
-        }                                                    
-    })
-  }
-  window.addEventListener('scroll', scrollActive)
-    
-  
-  /*==================== ACCORDION SKILLS ====================*/
-  function toggleSection(section) {
-    let frontendSection = document.getElementById('frontend');
-    let backendSection = document.getElementById('backend');
-    let codingSection = document.getElementById('coding');
-  
-    if (section === 'frontend') {
-      frontendSection.classList.remove('hidden');
-      backendSection.classList.add('hidden');
-      codingSection.classList.add('hidden');
-      animateProgressBars('#frontend'); // Animate frontend progress bars
-    } else if (section === 'backend') {
-      backendSection.classList.remove('hidden');
-      frontendSection.classList.add('hidden');
-      codingSection.classList.add('hidden');
-      animateProgressBars('#backend'); // Animate backend progress bars
-    } else if (section === 'coding') {
-      codingSection.classList.remove('hidden');
-      frontendSection.classList.add('hidden');
-      backendSection.classList.add('hidden');
-    }
-  }
-  
-  // Function to animate progress bars
-  function animateProgressBars(section) {
-    const progressBars = document.querySelectorAll(`${section} .progress`);
-    progressBars.forEach(bar => {
-      bar.style.width = '0'; // Reset width to 0
-      setTimeout(() => {
-        bar.style.width = bar.getAttribute('data-width'); // Animate to the given width
-      }, 10); // Small delay to allow the reset to take effect
-    });
-  }
-  
-  // Set frontend as default visible section
-  toggleSection('frontend');
-   
-      //Initial content revealing js
-      ScrollReveal({
-        distance: "100px",
-        duration: 2000,
-        delay: 200
-      });
-    
-      ScrollReveal().reveal(".header a, .profile-photo, .about-content, .education", {
-        origin: "left"
-      });
-      ScrollReveal().reveal(".header ul, .profile-text, .about-skills, .internship", {
-        origin: "right"
-      });
-      ScrollReveal().reveal(".project-title, .contact-title", {
-        origin: "top"
-      });
-      ScrollReveal().reveal(".projects, .contact", {
-        origin: "bottom"
-      });
-    
-  
-  
-  
-  
-  
-  
-   
-  /*=============== DARK LIGHT THEME ===============*/ 
-  const themeButton = document.getElementById('theme-button')
-  const darkTheme = 'dark-theme'
-  const iconTheme = 'ri-sun-line'
-  
-  // Previously selected topic (if user selected)
-  const selectedTheme = localStorage.getItem('selected-theme')
-  const selectedIcon = localStorage.getItem('selected-icon')
-  
-  // We obtain the current theme that the interface has by validating the dark-theme class
-  const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light'
-  const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'ri-moon-line' : 'ri-sun-line'
-  
-  // We validate if the user previously chose a topic
-  if (selectedTheme) {
-    // If the validation is fulfilled, we ask what the issue was to know if we activated or deactivated the dark
-    document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme)
-    themeButton.classList[selectedIcon === 'ri-moon-line' ? 'add' : 'remove'](iconTheme)
-  }
-  
-  // Activate / deactivate the theme manually with the button
-  themeButton.addEventListener('click', () => {
-      // Add or remove the dark / icon theme
-      document.body.classList.toggle(darkTheme)
-      themeButton.classList.toggle(iconTheme)
-      // We save the theme and the current icon that the user chose
-      localStorage.setItem('selected-theme', getCurrentTheme())
-      localStorage.setItem('selected-icon', getCurrentIcon())
-  })
+const root = document.documentElement;
+root.classList.add('js');
+const nav = document.querySelector('nav');
+const menu = document.querySelector('#menu');
+const theme = document.querySelector('#theme');
+function setTheme(light) {
+  root.classList.toggle('light', light);
+  theme.setAttribute('aria-pressed', String(light));
+}
+try { setTheme(localStorage.getItem('theme') === 'light'); } catch {}
+theme.onclick = () => {
+  setTheme(!root.classList.contains('light'));
+  try { localStorage.setItem('theme', root.classList.contains('light') ? 'light' : 'dark'); } catch {}
+};
 
-  
-  document.addEventListener("DOMContentLoaded", function () {
-    const scrollToTopButton = document.getElementById("scroll-to-top");
-  
-    window.addEventListener("scroll", function () {
-      if (window.scrollY > 400) {
-        scrollToTopButton.style.display = "flex"; // Ensure visibility
-      } else {
-        scrollToTopButton.style.display = "none"; // Hide when scrolled up
-      }
-    });
-  
-    scrollToTopButton.addEventListener("click", function () {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-    });
+function toggleMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+menu.onclick = () => {
+  const open = !nav.classList.contains('open');
+  toggleMenu(open);
+  if (open) requestAnimationFrame(() => nav.querySelector('a').focus({preventScroll:true}));
+};
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener('focusin', e => {
+  if (!nav.contains(e.target) && e.target !== menu) toggleMenu(false);
+});
+const sections = [...document.querySelectorAll('section')];
+let queued = false;
+function highlight() {
+  queued = false;
+  const atBottom = scrollY + innerHeight >= root.scrollHeight - 2;
+  const current = atBottom ? sections[sections.length-1] :
+    sections.filter(s => s.getBoundingClientRect().top <= innerHeight * .32 + 65).pop() || sections[0];
+  for (const a of nav.querySelectorAll('a')) {
+    if (a.hash === '#' + current.id) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+}
+function schedule() {
+  if (!queued) requestAnimationFrame(highlight);
+  queued = true;
+}
+addEventListener('scroll',schedule,{passive:true});
+addEventListener('resize',schedule);
+highlight();
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('reveal');
+      observer.unobserve(entry.target);
+    }
   });
-  
+  document.querySelectorAll('article,.skills div,.timeline>div').forEach(el=>observer.observe(el));
+}
+
+const dialog = document.querySelector('dialog');
+if (dialog.showModal) {
+  document.querySelectorAll('.shot').forEach(a => a.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const img = dialog.querySelector('img');
+    img.src = a.href;
+    img.alt = a.firstElementChild.alt;
+    dialog.showModal();
+  });
+  dialog.onclick = e => { if (e.target.tagName !== 'IMG') dialog.close(); };
+}
+const copy = document.querySelector('#copy');
+copy.setAttribute('aria-live','polite');
+copy.onclick = async () => {
+  const address = copy.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(address.textContent);
+    copy.textContent = 'Copied!';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(address);
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+    copy.textContent = 'Email selected';
+  }
+  setTimeout(()=>copy.textContent='Copy email',2200);
+};
+
+// Use the original Apps Script field names. Only acknowledge confirmed writes.
+(() => {
+  const form = document.querySelector('#message-form');
+  const feedback = form.querySelector('#feedback');
+  const draft = form.querySelector('#draft');
+  const send = form.querySelector('[type=submit]');
+  const fields = [...form.querySelectorAll('input,textarea')];
+  const report = (text, ok=false) => {
+    feedback.dataset.ok = String(ok);
+    feedback.textContent = text;
+  };
+  function validate() {
+    for (const field of fields) {
+      field.setCustomValidity(field.value.trim() ? '' : 'Please fill in this field.');
+    }
+    return form.reportValidity();
+  }
+  form.oninput = event => {
+    event.target.setCustomValidity('');
+    report('');
+  };
+  draft.onclick = () => {
+    if (send.disabled || !validate()) return;
+    const [name,email,message] = fields.map(f => f.value.trim());
+    const text = "Hi Ganesh, I'm " + name + ".\n\n" + message + "\n\nReply to: " + email;
+    window.open('https://wa.me/' + draft.dataset.number + '?text=' + encodeURIComponent(text),
+                '_blank', 'noopener,noreferrer');
+    report('Review your draft and press Send in WhatsApp. No spreadsheet entry was made.');
+  };
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (send.disabled || !validate()) return;
+    const body = new FormData(form);
+    // Escape spreadsheet formulas before they reach the legacy handler.
+    for (const field of fields) {
+      const value = field.value.trim();
+      body.set(field.name, /^[=+@-]/.test(value) ? "'" + value : value);
+      field.readOnly = true;
+    }
+    send.disabled = draft.disabled = true;
+    form.setAttribute('aria-busy','true');
+    report('Sending…');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(form.action, {method:'POST',body,signal:controller.signal});
+      const result = await response.json();
+      if (!response.ok || result?.result !== 'success') throw new Error('Unconfirmed write');
+      form.reset();
+      report('Thank you! Your message was saved.', true);
+    } catch {
+      report('I couldn’t confirm delivery. Your message is still here. You can also use email or WhatsApp.');
+    } finally {
+      clearTimeout(timer);
+      fields.forEach(field => field.readOnly = false);
+      send.disabled = draft.disabled = false;
+      form.removeAttribute('aria-busy');
+    }
+  };
+  form.hidden = false;
+})();
